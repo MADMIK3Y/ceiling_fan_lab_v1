@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const {calculate,formatHeight}=require('./app.js');
+const base={height:102,foam:1,type:5,strap:.75,drywall:.5,removed:0,drop:10};
+assert.deepEqual(calculate(base),{loss:2.25,finished:99.75,clearance:89.75,rvalue:5,alternative:90.75,maxDrop:15.75,status:'good'});
+assert.equal(calculate({...base,height:96}).clearance,83.75);
+assert.equal(calculate({...base,height:96}).status,'bad');
+assert.equal(calculate({...base,height:96.25}).status,'edge');
+assert.equal(calculate({...base,removed:1}).finished,100.75);
+assert.equal(calculate({...base,foam:0}).alternative,calculate({...base,foam:0}).clearance);
+assert.equal(formatHeight(89.75),'7′ 5.75″');
+console.log('7 calculation tests passed.');
